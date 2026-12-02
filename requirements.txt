@@ -1,0 +1,9 @@
+nflreadpy==0.1.5
+polars==2.1.0
+pandas
+pyarrow
+numpy
+scipy
+scikit-learn==1.9.1
+kaggle==2.2.5
+six

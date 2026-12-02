@@ -1,0 +1,16 @@
+# Progress
+
+Newest entry first. A few lines each: what got done, what's next, any blockers.
+
+## 2026-12-01 (later)
+
+- Looked at image datasets, then sports. Picked NFL Big Data Bowl 2027 (Kaggle). Joined the competition, logged in the Kaggle CLI, and downloaded the data to `DATA_DIR/raw/bdb2027/nfl-big-data-bowl-2027/` (9 CSVs, 2.3 GB).
+- What's in the data: 510 players (2023-25 drafts; WR/DB/OL/DL/TE), Combine tracking at 10 Hz (~12 drill attempts each), career outcomes (only 12 Pro Bowl/All-Pro players, so 'predict stars' won't work; career totals need per-season scaling), ~115k plays / 314k player-play rows with outcomes (separation, pressure allowed, YAC...), ~22.7M in-game tracking frames.
+- Switched from CNN to 'neural network' in general.
+- Open decision for the team: (A) Combine -> NFL career (only ~510 examples), (B) play-level performance (~100k+ examples, e.g. WR separation or OL pressure allowed), or both. Then pick the position/outcome.
+- Next: team picks A/B, then fill in `docs/PRD.md`.
+
+## 2026-12-01
+
+- Restarted the project: removed all code in `src/` and `scripts/`, cleared `DATA_DIR/processed/`, reset docs and CLAUDE.md. Raw data in `DATA_DIR/raw/` and the venv are kept.
+- Next: choose the problem and dataset, then fill in `docs/PRD.md`.
