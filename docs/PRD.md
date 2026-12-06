@@ -8,7 +8,7 @@
 - Deliverable: an AI/ML model that solves a real problem using a real dataset.
 - Must be free: free data and free tools only.
 - Data: NFL Big Data Bowl 2027 (Kaggle) only; credit per competition rules.
-- TODO: due date, report/presentation format, team member roles
+- Course precedent (mini project): 80/20 train/test split, metrics from lecture L2 (MAE, MAPE, MSE/RMSE, confusion matrix), code link + short report with team names.
 
 ## Problem
 
@@ -32,9 +32,9 @@ Question: does a neural network that reads raw Combine drill tracking predict NF
 
 ## Target (what "NFL success" means)
 
-- **Main:** snaps per season = (offensive + defensive snaps) / seasons since draft. TODO: confirm how many seasons the career data covers (does 2025 = 1 season?) and whether to include special teams snaps.
-- **Secondary:** became a starter (games started per season above a threshold). TODO: pick threshold.
-- **Stretch:** on-field quality for one position group from `player_play` (e.g. WR average separation, OL pressure rate allowed). TODO: pick position group.
+- **Main:** snaps per season = (offensive + defensive snaps) / seasons played. Career data covers regular seasons through 2025 (max games active 51/35/17 = 3/2/1 seasons x 17), so seasons played = 2026 - draft year. Special teams snaps are excluded (they mostly mark backup roles).
+- **Secondary:** starter = at least 8 games started per season (half a season). 21.6% of players qualify (median is 1 start/season), so classes are imbalanced.
+- **Optional (only if time allows):** on-field quality for one position group from `player_play` (e.g. WR average separation, OL pressure rate allowed). This measures how *well* a player played, not just how *much*. Not planned for now.
 - Not used: Pro Bowl/All-Pro (only 12 positives).
 
 ## Models
@@ -54,7 +54,7 @@ Question: does a neural network that reads raw Combine drill tracking predict NF
 ## Must-haves
 
 - Reproducible pipeline: one command each for data prep, training, evaluation; fixed random seeds.
-- Same train/validation/test split for every model. TODO: choose between (a) train 2023-24, test 2025 and (b) cross-validation stratified by draft year and position.
+- Same split for every model: a random 20% test set held out once (stratified by draft year x position, fixed seed); 5-fold cross-validation on the other 80% for tuning and model selection.
 - Baselines in the results table next to the neural nets.
 - Results reported with and without draft pick.
 - Test set evaluated once, at the end; no tuning against it.
@@ -77,6 +77,8 @@ Question: does a neural network that reads raw Combine drill tracking predict NF
 
 - [ ] Clean player table and drill-sequence data built from raw files by a script
 - [ ] All baselines and the drill-tracking neural net trained on identical splits
-- [ ] Results table: metric (TODO: e.g. RMSE + Spearman rank correlation) for every model, with and without draft pick
+- [ ] Results table for every model, with and without draft pick:
+  - snaps per season: MAE, RMSE (course L2 metrics) and Spearman rank correlation (does it rank players correctly?). Not MAPE: many players have 0 snaps, which makes it divide by zero.
+  - starter: ROC-AUC, plus precision/recall/F1 from the confusion matrix (not plain accuracy: about 78% of players are non-starters)
 - [ ] One interpretation figure (which drills/features matter)
 - [ ] Final test-set numbers reported once, with the split documented
