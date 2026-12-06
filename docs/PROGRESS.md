@@ -4,6 +4,7 @@ Newest entry first. A few lines each: what got done, what's next, any blockers.
 
 ## 2026-12-06
 
+- Added `Designs/01_pipeline.svg` (end-to-end process) and `Designs/02_model_architecture.svg` (two-branch drill-tracking NN).
 - Resolved PRD TODOs: seasons covered (regular season through 2025), ST snaps excluded, starter = 8+ starts/season, split = 20% test + 5-fold CV, metrics chosen from course L2 lecture. Dropped due date / format / roles from the PRD (not needed). PRD done.
 - Chose problem: Combine (incl. drill tracking) -> NFL success, target snaps per season, results with and without draft pick. Logged in `docs/DECISIONS.md`.
 - Drafted `docs/PRD.md`. Open TODOs: due date/roles, seasons covered by career data, starter threshold, stretch position group, split strategy, metrics.

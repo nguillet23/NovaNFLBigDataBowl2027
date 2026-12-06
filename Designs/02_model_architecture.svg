@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #1f2933; }
+      .sub { font-size: 14px; fill: #5b6472; }
+      .lane { font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+      .name { font-size: 14.5px; font-weight: 700; fill: #1f2933; }
+      .desc { font-size: 12.5px; fill: #46505c; }
+      .shape { font-size: 12px; fill: #8a94a3; font-family: Consolas, Menlo, monospace; }
+      .note { font-size: 12px; fill: #5b6472; }
+      .box { fill: #ffffff; stroke: #c9d1db; stroke-width: 1.2; }
+      .flow { stroke: #5b6472; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1500" height="800" fill="#ffffff"/>
+  <text x="30" y="44" class="title">Main model: drill-tracking neural network</text>
+  <text x="30" y="68" class="sub">Two branches (movement from drill tracking + Combine table), merged into one prediction head. One forward pass = one player.</text>
+
+  <!-- lane backgrounds -->
+  <rect x="20" y="95" width="930" height="300" rx="12" fill="#f3f6fb"/>
+  <text x="36" y="120" class="lane" fill="#4a6fa5">BRANCH A · HOW HE MOVES (combine_tracking)</text>
+  <rect x="20" y="420" width="930" height="220" rx="12" fill="#f2f8f6"/>
+  <text x="36" y="445" class="lane" fill="#3f8f7f">BRANCH B · COMBINE TABLE (players + combine_results)</text>
+
+  <!-- ================= Branch A ================= -->
+  <!-- stacked drill attempt cards -->
+  <rect x="58" y="160" width="190" height="130" rx="6" fill="#ffffff" stroke="#c9d1db"/>
+  <rect x="49" y="151" width="190" height="130" rx="6" fill="#ffffff" stroke="#c9d1db"/>
+  <rect x="40" y="142" width="190" height="130" rx="6" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="52" y="164" class="name">Drill attempt k</text>
+  <!-- mini sparklines -->
+  <g fill="none" stroke-width="1.6">
+    <path d="M52,190 C72,188 82,176 102,178 S132,196 152,184 S192,170 218,176" stroke="#4a6fa5"/>
+    <path d="M52,212 C70,214 90,200 110,204 S140,216 160,206 S196,198 218,204" stroke="#3f8f7f"/>
+    <path d="M52,234 C66,226 84,238 104,230 S136,222 156,232 S194,240 218,228" stroke="#c27c2c"/>
+  </g>
+  <text x="52" y="262" class="desc">10 Hz · ~12 attempts per player</text>
+  <text x="40" y="318" class="desc">channels: x, y, speed, accel, dist, dir</text>
+  <text x="40" y="336" class="desc">+ drill type (56 types)</text>
+  <text x="40" y="362" class="shape">(N attempts, T steps, 6)</text>
+
+  <path d="M262,215 L298,215" class="flow"/>
+
+  <!-- encoder -->
+  <rect x="300" y="150" width="190" height="130" rx="8" fill="#e8eef8" stroke="#4a6fa5" stroke-width="1.6"/>
+  <text x="395" y="178" text-anchor="middle" class="name">Sequence encoder</text>
+  <text x="395" y="200" text-anchor="middle" class="desc">1D-CNN or GRU</text>
+  <text x="395" y="222" text-anchor="middle" class="desc">+ drill-type embedding</text>
+  <text x="395" y="250" text-anchor="middle" class="desc" font-style="italic">same weights for</text>
+  <text x="395" y="267" text-anchor="middle" class="desc" font-style="italic">every attempt</text>
+
+  <path d="M492,215 L528,215" class="flow"/>
+
+  <!-- attempt vectors -->
+  <g>
+    <rect x="535" y="160" width="14" height="110" rx="2" fill="#a9bddb"/>
+    <rect x="555" y="160" width="14" height="110" rx="2" fill="#a9bddb"/>
+    <rect x="575" y="160" width="14" height="110" rx="2" fill="#a9bddb"/>
+    <text x="604" y="220" class="desc">…</text>
+    <rect x="620" y="160" width="14" height="110" rx="2" fill="#a9bddb"/>
+  </g>
+  <text x="585" y="296" text-anchor="middle" class="desc">one vector per attempt</text>
+  <text x="585" y="362" text-anchor="middle" class="shape">(N, 32)</text>
+
+  <path d="M646,215 L682,215" class="flow"/>
+
+  <!-- pooling -->
+  <rect x="684" y="150" width="170" height="130" rx="8" fill="#e8eef8" stroke="#4a6fa5" stroke-width="1.6"/>
+  <text x="769" y="178" text-anchor="middle" class="name">Pool attempts</text>
+  <text x="769" y="200" text-anchor="middle" class="desc">mean or attention</text>
+  <text x="769" y="232" text-anchor="middle" class="desc" font-style="italic">attention weights show</text>
+  <text x="769" y="249" text-anchor="middle" class="desc" font-style="italic">which drills matter</text>
+
+  <path d="M856,215 L884,215" class="flow"/>
+
+  <!-- drill vector -->
+  <rect x="888" y="160" width="20" height="110" rx="3" fill="#4a6fa5"/>
+  <text x="898" y="296" text-anchor="middle" class="desc">movement</text>
+  <text x="898" y="312" text-anchor="middle" class="desc">vector</text>
+  <text x="898" y="362" text-anchor="middle" class="shape">(32)</text>
+
+  <!-- ================= Branch B ================= -->
+  <rect x="40" y="462" width="210" height="150" rx="6" fill="#ffffff" stroke="#3f8f7f" stroke-width="1.5"/>
+  <text x="52" y="486" class="name">Tabular inputs</text>
+  <text x="52" y="508" class="desc">• height, weight, arms, hands</text>
+  <text x="52" y="527" class="desc">• 40, vertical, broad, 3-cone…</text>
+  <text x="52" y="546" class="desc">• missing-value flags</text>
+  <text x="52" y="565" class="desc">• position (one-hot)</text>
+  <text x="52" y="586" class="desc" style="font-weight:700;fill:#c0504d">• draft pick (on / off)</text>
+  <text x="52" y="604" class="shape">(F features)</text>
+
+  <path d="M262,537 L298,537" class="flow"/>
+
+  <rect x="300" y="482" width="190" height="110" rx="8" fill="#e3f2ee" stroke="#3f8f7f" stroke-width="1.6"/>
+  <text x="395" y="512" text-anchor="middle" class="name">Tabular MLP</text>
+  <text x="395" y="535" text-anchor="middle" class="desc">2 layers, ReLU</text>
+  <text x="395" y="555" text-anchor="middle" class="desc">batch norm, dropout</text>
+
+  <path d="M492,537 L880,537" class="flow"/>
+  <rect x="888" y="497" width="20" height="80" rx="3" fill="#3f8f7f"/>
+  <text x="898" y="600" text-anchor="middle" class="desc">Combine vector</text>
+  <text x="898" y="620" text-anchor="middle" class="shape">(16)</text>
+
+  <!-- ================= Merge ================= -->
+  <path d="M910,215 C960,215 960,330 996,355" class="flow"/>
+  <path d="M910,537 C960,537 960,440 996,415" class="flow"/>
+
+  <rect x="1000" y="320" width="120" height="130" rx="8" fill="#f1ecf7" stroke="#8a6bb0" stroke-width="1.6"/>
+  <text x="1060" y="372" text-anchor="middle" class="name">Concatenate</text>
+  <text x="1060" y="396" text-anchor="middle" class="shape">(48)</text>
+
+  <path d="M1122,385 L1158,385" class="flow"/>
+
+  <rect x="1160" y="305" width="140" height="160" rx="8" fill="#f1ecf7" stroke="#8a6bb0" stroke-width="1.6"/>
+  <text x="1230" y="337" text-anchor="middle" class="name">Head MLP</text>
+  <text x="1230" y="362" text-anchor="middle" class="desc">48 → 32 → 16</text>
+  <text x="1230" y="384" text-anchor="middle" class="desc">ReLU, dropout</text>
+  <!-- tiny neuron drawing -->
+  <g fill="#8a6bb0">
+    <circle cx="1200" cy="410" r="4"/><circle cx="1200" cy="424" r="4"/><circle cx="1200" cy="438" r="4"/><circle cx="1200" cy="452" r="4"/>
+    <circle cx="1230" cy="417" r="4"/><circle cx="1230" cy="431" r="4"/><circle cx="1230" cy="445" r="4"/>
+    <circle cx="1260" cy="424" r="4"/><circle cx="1260" cy="438" r="4"/>
+  </g>
+  <g stroke="#c8b8de" stroke-width="0.8">
+    <path d="M1204,410 L1226,417 M1204,410 L1226,431 M1204,424 L1226,417 M1204,424 L1226,445 M1204,438 L1226,431 M1204,452 L1226,445 M1234,417 L1256,424 M1234,431 L1256,424 M1234,431 L1256,438 M1234,445 L1256,438"/>
+  </g>
+
+  <!-- outputs -->
+  <path d="M1302,360 C1330,360 1330,270 1356,262" class="flow"/>
+  <path d="M1302,410 C1330,410 1330,500 1356,508" class="flow"/>
+
+  <rect x="1358" y="210" width="125" height="110" rx="8" fill="#fdf3e6" stroke="#c27c2c" stroke-width="1.8"/>
+  <text x="1420" y="236" text-anchor="middle" class="name">Snaps per</text>
+  <text x="1420" y="254" text-anchor="middle" class="name">season</text>
+  <text x="1420" y="278" text-anchor="middle" class="desc">linear output</text>
+  <text x="1420" y="298" text-anchor="middle" class="desc">loss: MSE</text>
+
+  <rect x="1358" y="455" width="125" height="110" rx="8" fill="#fdf3e6" stroke="#c27c2c" stroke-width="1.8"/>
+  <text x="1420" y="481" text-anchor="middle" class="name">P(starter)</text>
+  <text x="1420" y="503" text-anchor="middle" class="desc">8+ starts/season</text>
+  <text x="1420" y="523" text-anchor="middle" class="desc">sigmoid output</text>
+  <text x="1420" y="543" text-anchor="middle" class="desc">loss: BCE</text>
+
+  <!-- ================= Footer ================= -->
+  <line x1="30" y1="670" x2="1470" y2="670" stroke="#e1e6ec"/>
+  <text x="30" y="698" class="name">Training notes</text>
+  <text x="30" y="722" class="note">• Small data (~408 training players): keep layers small; dropout, weight decay (AdamW), early stopping on each CV fold.</text>
+  <text x="30" y="742" class="note">• Two heads trained together (loss = MSE + BCE), or one model per target if that scores better on CV.</text>
+  <text x="30" y="762" class="note">• Run twice: with and without the draft-pick input. Layer sizes (32 / 16 / 48) are starting points, tuned on CV only.</text>
+  <text x="800" y="722" class="note">• Ablations: Branch B only (= tabular MLP), Branch A only, drop one drill type at a time.</text>
+  <text x="800" y="742" class="note">• Shapes shown in grey: N = attempts per player, T = time steps, F = tabular features.</text>
+</svg>

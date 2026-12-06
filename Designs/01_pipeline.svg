@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="670" viewBox="0 0 1450 670" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #1f2933; }
+      .sub { font-size: 14px; fill: #5b6472; }
+      .colhead { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .name { font-size: 13.5px; font-weight: 700; fill: #1f2933; }
+      .desc { font-size: 12px; fill: #46505c; }
+      .note { font-size: 11.5px; fill: #5b6472; font-style: italic; }
+      .box { fill: #ffffff; stroke: #c9d1db; stroke-width: 1.2; }
+      .panel { fill: #f5f7fa; stroke: #e1e6ec; stroke-width: 1; }
+      .flow { stroke: #5b6472; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #8a94a3; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1450" height="670" fill="#ffffff"/>
+  <text x="30" y="44" class="title">Project pipeline: Combine drill tracking → NFL success</text>
+  <text x="30" y="68" class="sub">NFL Big Data Bowl 2027 · 510 players (2023–25 drafts) · targets: snaps per season, starter (8+ starts/season)</text>
+
+  <!-- ============ Column 1: Raw data ============ -->
+  <rect x="30" y="90" width="250" height="520" rx="10" class="panel"/>
+  <rect x="30" y="90" width="250" height="40" rx="10" fill="#4a6fa5"/>
+  <rect x="30" y="115" width="250" height="15" fill="#4a6fa5"/>
+  <text x="155" y="116" text-anchor="middle" class="colhead">1 · Raw data</text>
+
+  <rect x="45" y="150" width="220" height="64" rx="6" class="box"/>
+  <text x="57" y="175" class="name">players.csv</text>
+  <text x="57" y="196" class="desc">position, college, draft round/pick</text>
+
+  <rect x="45" y="228" width="220" height="64" rx="6" class="box"/>
+  <text x="57" y="253" class="name">combine_results.csv</text>
+  <text x="57" y="274" class="desc">body measurements + drill results</text>
+
+  <rect x="45" y="306" width="220" height="64" rx="6" class="box"/>
+  <text x="57" y="331" class="name">combine_tracking.csv</text>
+  <text x="57" y="352" class="desc">10 Hz x, y, speed, accel, dir per drill</text>
+
+  <rect x="45" y="384" width="220" height="64" rx="6" class="box"/>
+  <text x="57" y="409" class="name">player_career_successes.csv</text>
+  <text x="57" y="430" class="desc">snaps, games active / started</text>
+
+  <text x="45" y="480" class="note">Location: DATA_DIR/raw/</text>
+  <text x="45" y="498" class="note">Read-only; never edited by hand.</text>
+
+  <!-- ============ Column 2: Data prep ============ -->
+  <rect x="315" y="90" width="250" height="520" rx="10" class="panel"/>
+  <rect x="315" y="90" width="250" height="40" rx="10" fill="#3f8f7f"/>
+  <rect x="315" y="115" width="250" height="15" fill="#3f8f7f"/>
+  <text x="440" y="116" text-anchor="middle" class="colhead">2 · Data prep (one script)</text>
+
+  <rect x="330" y="150" width="220" height="58" rx="6" class="box"/>
+  <text x="342" y="173" class="name">Join on nfl_id</text>
+  <text x="342" y="193" class="desc">one row per player (510)</text>
+
+  <rect x="330" y="222" width="220" height="90" rx="6" class="box"/>
+  <text x="342" y="245" class="name">Build targets</text>
+  <text x="342" y="265" class="desc">snaps/season = (off + def snaps)</text>
+  <text x="342" y="281" class="desc">   ÷ (2026 − draft year)</text>
+  <text x="342" y="299" class="desc">starter = 8+ starts per season</text>
+
+  <rect x="330" y="326" width="220" height="74" rx="6" class="box"/>
+  <text x="342" y="349" class="name">Tabular features</text>
+  <text x="342" y="369" class="desc">measurements, drill results,</text>
+  <text x="342" y="386" class="desc">missing flags, position, draft pick</text>
+
+  <rect x="330" y="414" width="220" height="74" rx="6" class="box"/>
+  <text x="342" y="437" class="name">Drill sequences</text>
+  <text x="342" y="457" class="desc">one tensor per drill attempt:</text>
+  <text x="342" y="474" class="desc">resample, pad, normalize</text>
+
+  <path d="M440,208 L440,220" class="thin"/>
+  <path d="M440,312 L440,324" class="thin"/>
+  <path d="M440,400 L440,412" class="thin"/>
+
+  <rect x="330" y="512" width="220" height="62" rx="6" fill="#eaf5f2" stroke="#3f8f7f" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="342" y="536" class="name">→ DATA_DIR/processed/</text>
+  <text x="342" y="556" class="desc">player_table + drill_sequences</text>
+  <path d="M440,488 L440,510" class="thin"/>
+
+  <!-- ============ Column 3: Split ============ -->
+  <rect x="600" y="90" width="250" height="520" rx="10" class="panel"/>
+  <rect x="600" y="90" width="250" height="40" rx="10" fill="#8a6bb0"/>
+  <rect x="600" y="115" width="250" height="15" fill="#8a6bb0"/>
+  <text x="725" y="116" text-anchor="middle" class="colhead">3 · Split (once, fixed seed)</text>
+
+  <rect x="660" y="150" width="130" height="48" rx="6" class="box"/>
+  <text x="725" y="180" text-anchor="middle" class="name">510 players</text>
+
+  <path d="M700,198 L660,250" class="thin"/>
+  <path d="M750,198 L790,250" class="thin"/>
+
+  <!-- test -->
+  <rect x="612" y="254" width="104" height="96" rx="6" fill="#fdecea" stroke="#c0504d" stroke-width="1.4"/>
+  <text x="664" y="279" text-anchor="middle" class="name">Test 20%</text>
+  <text x="664" y="298" text-anchor="middle" class="desc">~102 players</text>
+  <text x="664" y="320" text-anchor="middle" class="desc" style="font-weight:700;fill:#c0504d">LOCKED</text>
+  <text x="664" y="338" text-anchor="middle" class="desc">until the end</text>
+
+  <!-- train -->
+  <rect x="732" y="254" width="104" height="96" rx="6" fill="#f1ecf7" stroke="#8a6bb0" stroke-width="1.4"/>
+  <text x="784" y="279" text-anchor="middle" class="name">Train 80%</text>
+  <text x="784" y="298" text-anchor="middle" class="desc">~408 players</text>
+  <text x="784" y="320" text-anchor="middle" class="desc">used for all</text>
+  <text x="784" y="338" text-anchor="middle" class="desc">training/tuning</text>
+
+  <path d="M784,350 L784,382" class="thin"/>
+
+  <!-- folds -->
+  <text x="725" y="402" text-anchor="middle" class="name">5-fold cross-validation</text>
+  <g font-size="11" fill="#46505c">
+    <!-- each row: 5 cells, one highlighted as validation -->
+    <g transform="translate(640,414)">
+      <rect x="0" y="0" width="30" height="14" fill="#8a6bb0"/><rect x="34" y="0" width="30" height="14" fill="#d9cfe8"/><rect x="68" y="0" width="30" height="14" fill="#d9cfe8"/><rect x="102" y="0" width="30" height="14" fill="#d9cfe8"/><rect x="136" y="0" width="30" height="14" fill="#d9cfe8"/>
+      <rect x="0" y="20" width="30" height="14" fill="#d9cfe8"/><rect x="34" y="20" width="30" height="14" fill="#8a6bb0"/><rect x="68" y="20" width="30" height="14" fill="#d9cfe8"/><rect x="102" y="20" width="30" height="14" fill="#d9cfe8"/><rect x="136" y="20" width="30" height="14" fill="#d9cfe8"/>
+      <rect x="0" y="40" width="30" height="14" fill="#d9cfe8"/><rect x="34" y="40" width="30" height="14" fill="#d9cfe8"/><rect x="68" y="40" width="30" height="14" fill="#8a6bb0"/><rect x="102" y="40" width="30" height="14" fill="#d9cfe8"/><rect x="136" y="40" width="30" height="14" fill="#d9cfe8"/>
+      <rect x="0" y="60" width="30" height="14" fill="#d9cfe8"/><rect x="34" y="60" width="30" height="14" fill="#d9cfe8"/><rect x="68" y="60" width="30" height="14" fill="#d9cfe8"/><rect x="102" y="60" width="30" height="14" fill="#8a6bb0"/><rect x="136" y="60" width="30" height="14" fill="#d9cfe8"/>
+      <rect x="0" y="80" width="30" height="14" fill="#d9cfe8"/><rect x="34" y="80" width="30" height="14" fill="#d9cfe8"/><rect x="68" y="80" width="30" height="14" fill="#d9cfe8"/><rect x="102" y="80" width="30" height="14" fill="#d9cfe8"/><rect x="136" y="80" width="30" height="14" fill="#8a6bb0"/>
+    </g>
+  </g>
+  <rect x="640" y="522" width="12" height="10" fill="#8a6bb0"/><text x="657" y="531" class="desc">validation fold</text>
+  <rect x="752" y="522" width="12" height="10" fill="#d9cfe8"/><text x="769" y="531" class="desc">train folds</text>
+
+  <text x="615" y="568" class="note">Stratified by draft year × position.</text>
+  <text x="615" y="586" class="note">Every model uses these same folds.</text>
+
+  <!-- ============ Column 4: Train ============ -->
+  <rect x="885" y="90" width="250" height="520" rx="10" class="panel"/>
+  <rect x="885" y="90" width="250" height="40" rx="10" fill="#c27c2c"/>
+  <rect x="885" y="115" width="250" height="15" fill="#c27c2c"/>
+  <text x="1010" y="116" text-anchor="middle" class="colhead">4 · Train models (on CV)</text>
+
+  <rect x="900" y="150" width="220" height="112" rx="6" class="box"/>
+  <text x="912" y="173" class="name">Baselines</text>
+  <text x="912" y="195" class="desc">• draft pick only</text>
+  <text x="912" y="215" class="desc">• ridge regression (Combine #s)</text>
+  <text x="912" y="235" class="desc">• gradient-boosted trees</text>
+  <text x="912" y="253" class="desc">   (Combine #s)</text>
+
+  <rect x="900" y="276" width="220" height="64" rx="6" class="box"/>
+  <text x="912" y="300" class="name">Tabular MLP</text>
+  <text x="912" y="321" class="desc">Combine #s + measurements</text>
+
+  <rect x="900" y="354" width="220" height="84" rx="6" fill="#fdf3e6" stroke="#c27c2c" stroke-width="2"/>
+  <text x="912" y="378" class="name">Drill-tracking NN (main)</text>
+  <text x="912" y="399" class="desc">sequence encoder over drills</text>
+  <text x="912" y="416" class="desc">+ tabular branch → MLP head</text>
+  <text x="912" y="432" class="desc" font-style="italic">(see 02_model_architecture.svg)</text>
+
+  <rect x="900" y="458" width="220" height="80" rx="6" fill="#1f2933"/>
+  <text x="1010" y="484" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Every model runs twice:</text>
+  <text x="1010" y="505" text-anchor="middle" font-size="12.5" fill="#ffffff">WITH draft pick</text>
+  <text x="1010" y="524" text-anchor="middle" font-size="12.5" fill="#ffffff">WITHOUT draft pick</text>
+
+  <text x="900" y="568" class="note">Tune hyperparameters on CV only.</text>
+  <text x="900" y="586" class="note">Fixed random seeds.</text>
+
+  <!-- ============ Column 5: Evaluate ============ -->
+  <rect x="1170" y="90" width="250" height="520" rx="10" class="panel"/>
+  <rect x="1170" y="90" width="250" height="40" rx="10" fill="#c0504d"/>
+  <rect x="1170" y="115" width="250" height="15" fill="#c0504d"/>
+  <text x="1295" y="116" text-anchor="middle" class="colhead">5 · Evaluate &amp; report</text>
+
+  <rect x="1185" y="150" width="220" height="52" rx="6" class="box"/>
+  <text x="1197" y="172" class="name">Compare CV scores</text>
+  <text x="1197" y="191" class="desc">pick final settings per model</text>
+
+  <rect x="1185" y="216" width="220" height="52" rx="6" class="box"/>
+  <text x="1197" y="238" class="name">Retrain on full 80%</text>
+  <text x="1197" y="257" class="desc">with the chosen settings</text>
+
+  <rect x="1185" y="282" width="220" height="52" rx="6" fill="#fdecea" stroke="#c0504d" stroke-width="1.4"/>
+  <text x="1197" y="304" class="name">Unlock test set: run ONCE</text>
+  <text x="1197" y="323" class="desc">no tuning after this point</text>
+
+  <rect x="1185" y="348" width="220" height="112" rx="6" class="box"/>
+  <text x="1197" y="371" class="name">Results table</text>
+  <text x="1197" y="392" class="desc">snaps/season: MAE, RMSE,</text>
+  <text x="1197" y="408" class="desc">   Spearman</text>
+  <text x="1197" y="428" class="desc">starter: ROC-AUC, P / R / F1</text>
+  <text x="1197" y="448" class="desc">all models × ± draft pick</text>
+
+  <rect x="1185" y="474" width="220" height="92" rx="6" class="box"/>
+  <text x="1197" y="497" class="name">Interpretation</text>
+  <text x="1197" y="518" class="desc">which drills matter (ablation)</text>
+  <text x="1197" y="536" class="desc">players rated far above /</text>
+  <text x="1197" y="552" class="desc">   below their draft slot</text>
+
+  <path d="M1295,202 L1295,214" class="thin"/>
+  <path d="M1295,268 L1295,280" class="thin"/>
+  <path d="M1295,334 L1295,346" class="thin"/>
+  <path d="M1295,460 L1295,472" class="thin"/>
+
+  <!-- ============ Flow arrows between columns ============ -->
+  <path d="M282,390 L312,390" class="flow"/>
+  <path d="M567,390 L597,390" class="flow"/>
+  <path d="M852,390 L882,390" class="flow"/>
+  <path d="M1137,390 L1167,390" class="flow"/>
+
+  <text x="30" y="645" class="note">Test set is touched exactly once (step 5). If the neural net does not beat the baselines, that is reported as the finding.</text>
+</svg>
