@@ -2,6 +2,12 @@
 
 Newest entry first. A few lines each: what got done, what's next, any blockers.
 
+## 2026-12-06
+
+- Chose problem: Combine (incl. drill tracking) -> NFL success, target snaps per season, results with and without draft pick. Logged in `docs/DECISIONS.md`.
+- Drafted `docs/PRD.md`. Open TODOs: due date/roles, seasons covered by career data, starter threshold, stretch position group, split strategy, metrics.
+- Next: team resolves PRD TODOs, then data prep script.
+
 ## 2026-12-01 (later)
 
 - Looked at image datasets, then sports. Picked NFL Big Data Bowl 2027 (Kaggle). Joined the competition, logged in the Kaggle CLI, and downloaded the data to `DATA_DIR/raw/bdb2027/nfl-big-data-bowl-2027/` (9 CSVs, 2.3 GB).
